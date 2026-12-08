@@ -22,6 +22,10 @@
       top: 10px;
       z-index: 100;
     }
+
+    .category-block {
+      scroll-margin-top: calc(var(--toc-height, 0px) + 24px);
+    }
     .toc-pills a {
       text-decoration: none;
       color: #1e3a8a;
@@ -885,6 +889,29 @@
     </div>
 
   </div>
+
+  <script>
+    const toc = document.querySelector('.toc-pills');
+
+    function updateTocHeight() {
+      document.documentElement.style.setProperty('--toc-height', `${toc.offsetHeight}px`);
+    }
+
+    function scrollToCategory(event) {
+      event.preventDefault();
+      const target = document.getElementById(event.currentTarget.getAttribute('href').slice(1));
+      if (!target) return;
+
+      const offset = toc.offsetHeight + 24;
+      const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      history.replaceState(null, '', event.currentTarget.getAttribute('href'));
+    }
+
+    toc.querySelectorAll('a').forEach(link => link.addEventListener('click', scrollToCategory));
+    updateTocHeight();
+    window.addEventListener('resize', updateTocHeight);
+  </script>
 
 </body>
 </html>
