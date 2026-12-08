@@ -2,15 +2,125 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exploring Science Night</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../index.css?v=5">
+  <style>
+    .home-container { max-width: 1100px !important; padding: 52px 72px 64px !important; }
+    .home-intro { max-width: 820px; margin: 0 auto 40px; text-align: center; }
+    .home-kicker { display: inline-block; margin-bottom: 16px; color: var(--signal); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .home-logo { display: block; width: min(100%, 600px); height: auto; margin: 0 auto 24px; }
+    .home-intro p { max-width: 700px; margin: 0 auto; font-size: 1.08rem; line-height: 1.7; }
+    .volunteer-note { display: flex; align-items: center; gap: 16px; margin: 0 auto 52px; padding: 18px 24px; max-width: 820px; background: #f7f3e8; border: 1px solid #e8dcc0; border-radius: 10px; color: #5f5138; line-height: 1.5; }
+    .volunteer-note i { flex: 0 0 36px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; background: #ead9ad; border-radius: 8px; color: #735a25; font-size: 1rem; }
+    .volunteer-note p { margin: 0; color: inherit; font-size: 0.94rem; }
+    .volunteer-note a { color: #634d1d; font-weight: 600; text-underline-offset: 3px; }
+    .image-moment { max-width: 920px; margin: 0 auto 52px; }
+    .image-moment h2 { margin: 0 0 18px; color: var(--text); font-size: 1.2rem; font-weight: 500; }
+    .image-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .image-card { margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); }
+    .image-card img { display: block; width: 100%; height: 176px; object-fit: contain; padding: 16px; box-sizing: border-box; }
+    .image-card figcaption { padding: 12px 14px 14px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.45; }
+    .home-qa { display: grid; gap: 12px; }
+    .home-qa-title { margin: 0 0 16px; color: var(--text); font-size: 1.15rem; font-weight: 500; }
+    .home-qa details { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); }
+    .home-qa details[open] { background: var(--surface); border-color: var(--border-strong); }
+    .home-qa summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; cursor: pointer; list-style: none; color: var(--text); font-size: 1.05rem; font-weight: 500; }
+    .home-qa summary::-webkit-details-marker { display: none; }
+    .home-qa summary::after { content: '+'; color: var(--signal); font-size: 1.35rem; font-weight: 400; line-height: 1; }
+    .home-qa details[open] summary::after { content: '−'; }
+    .home-qa summary:focus-visible { outline: 3px solid rgba(47, 125, 98, 0.35); outline-offset: -3px; }
+    .qa-answer { padding: 0 20px 20px; }
+    .qa-answer p { margin: 0; max-width: 720px; font-size: 0.98rem; line-height: 1.75; }
+    .home-footer-note { display: flex; justify-content: center; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .home-footer-note a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; color: var(--accent); background: var(--surface-raised); font-size: 0.92rem; font-weight: 500; text-decoration: none; transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease); }
+    .home-footer-note a:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+    @media (max-width: 600px) {
+      .home-container { padding: 36px 24px 44px !important; }
+      .volunteer-note { align-items: flex-start; margin-bottom: 36px; }
+      .image-grid { grid-template-columns: 1fr; }
+      .image-card { display: grid; grid-template-columns: 120px 1fr; align-items: center; }
+      .image-card img { height: 112px; }
+      .image-card figcaption { border-top: 0; border-left: 1px solid var(--border); }
+    }
+  </style>
 </head>
 <body class="frame-body">
-    <div id="container">
-        <h1>Exploring Science Night</h1>
-        <p>This page is a WIP.</p>
+  <div id="container" class="home-container">
+    <div class="home-intro">
+      <span class="home-kicker">Hands-on science for curious kids</span>
+      <img class="home-logo" src="../assets/logo.png" alt="Exploring Science Night">
+      <p>A science night brings bigger experiments, surprising demonstrations, and a new lens to explore the world through to local elementary school communities.</p>
     </div>
+
+    <div class="volunteer-note">
+      <i class="fa fa-users" aria-hidden="true"></i>
+      <p>Looking to volunteer? Head over to our <a href="https://www.signupgenius.com/go/20F0C4DACAA2DA0F8C34-67152775-esnvolunteer#/" target="_blank">volunteer sign-up page</a> to find out what you can do to help!</p>
+    </div>
+
+    <section class="image-moment" aria-labelledby="image-moment-title">
+      <h2 id="image-moment-title">A Few Things we Explore</h2>
+      <div class="image-grid">
+        <figure class="image-card">
+          <img src="../assets/activities_imgs/laser-waterfall.png" alt="Laser light following a stream of water">
+          <figcaption>Light, water, and a little optical mischief</figcaption>
+        </figure>
+        <figure class="image-card">
+          <img src="../assets/activities_imgs/viking-ship.png" alt="Viking ship convection demonstration">
+          <figcaption>Seeing heat move through a Viking ship</figcaption>
+        </figure>
+        <figure class="image-card">
+          <img src="../assets/activities_imgs/paper-airplanes.png" alt="Paper airplane designs">
+          <figcaption>Testing which paper airplane flies best</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="questions-title">
+      <h2 id="questions-title" class="home-qa-title">Questions & Answers</h2>
+      <div class="home-qa">
+        <details open>
+          <summary>What is Exploring Science Night?</summary>
+          <div class="qa-answer"><p>Exploring Science Night is like a science fair, but instead of kids making their own projects, they get to see experiments of a larger scale and complexity than they can normally access. Kids can explore branches of science such as chemistry and magnetism, with everything from a 3D printer to a laser that can follow a waterfall.</p></div>
+        </details>
+        <details>
+          <summary>How Does it Work?</summary>
+          <div class="qa-answer"><p>We bring the kit of experiments and arrange the volunteers. The host school provides adequate space, typically a gym or cafeteria, promotes the event to students and families, and often reimburses costs such as Mentos, soda, and other materials.</p></div>
+        </details>
+        <details>
+          <summary>How Can I Help?</summary>
+          <div class="qa-answer"><p>There are several ways to get involved: volunteer at an event, help bring the kit to a local elementary school, or help us grow the kit. If you would like to take part, head to our contact page and send us a message.</p></div>
+        </details>
+        <details>
+          <summary>Can I Make my Own Kit?</summary>
+          <div class="qa-answer"><p>Absolutely. Building a kit takes some upfront investment, but fundraising can help make it possible. We are still putting together a complete materials list. In the meantime, the activity list and volunteer pamphlet offer a useful overview of what the kit contains, and you are welcome to reach out with questions.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <div class="home-footer-note">
+      <a href="activities.html" onclick="navigateToActivities(event)">Explore the Activities <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+
+  <script>
+    function navigateToContact(event) {
+      event.preventDefault();
+      const targetPath = "html/contact.html";
+      const parentNav = window.parent.document.querySelector(`a[href="${targetPath}"]`);
+      if (parentNav && window.parent.setActiveLink) window.parent.setActiveLink(parentNav);
+      window.location.href = "contact.html";
+    }
+
+    function navigateToActivities(event) {
+      event.preventDefault();
+      const targetPath = "html/activities.html";
+      const parentNav = window.parent.document.querySelector(`a[href="${targetPath}"]`);
+      if (parentNav && window.parent.setActiveLink) window.parent.setActiveLink(parentNav);
+      window.location.href = "activities.html";
+    }
+  </script>
 </body>
 </html>
