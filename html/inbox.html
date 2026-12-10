@@ -643,7 +643,7 @@
       </nav>
 
       <div class="inbox-sidebar-footer">
-        <strong>Replies happen in Gmail</strong>
+        <strong>Replies Happen in Gmail</strong>
         Open a message, use its email link, and keep the conversation outside this inbox.
       </div>
     </aside>
@@ -658,7 +658,7 @@
           </div>
           <div class="inbox-header-actions">
             <button class="header-action" type="button" id="refreshButton"><i class="fa fa-refresh" aria-hidden="true"></i> Refresh</button>
-            <button class="header-action" type="button" id="signOutButton"><i class="fa fa-sign-out" aria-hidden="true"></i> Sign out</button>
+            <button class="header-action" type="button" id="signOutButton"><i class="fa fa-sign-out" aria-hidden="true"></i> Sign Out</button>
           </div>
         </header>
 
@@ -671,10 +671,10 @@
         <div class="inbox-toolbar">
           <label class="search-wrap" for="messageSearch">
             <i class="fa fa-search" aria-hidden="true"></i>
-            <input id="messageSearch" type="search" placeholder="Search messages" autocomplete="off">
+            <input id="messageSearch" type="search" placeholder="Search Messages" autocomplete="off">
           </label>
-          <label class="sr-only" for="sortMessages">Sort messages</label>
-          <select id="sortMessages" class="sort-select" aria-label="Sort messages">
+          <label class="sr-only" for="sortMessages">Sort Messages</label>
+          <select id="sortMessages" class="sort-select" aria-label="Sort Messages">
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
           </select>
@@ -755,7 +755,7 @@
       const query = searchTerm.trim().toLowerCase();
       return messages
         .filter(message => activeView === "all" || (activeView === "unread" ? !message.read : message.read))
-        .filter(message => !query || [message.name, message.email, message.organization, message.reason, message.message].join(" ").toLowerCase().includes(query))
+        .filter(message => !query || [message.name, message.email, message.organization, message.organizationType, message.reason, message.message].join(" ").toLowerCase().includes(query))
         .sort((a, b) => {
           const difference = new Date(a.submittedAt) - new Date(b.submittedAt);
           return sortOrder === "newest" ? -difference : difference;
@@ -768,6 +768,7 @@
       const safeEmail = escapeHtml(message.email);
       const safePhone = escapeHtml(message.phone || "Not provided");
       const safeOrganization = escapeHtml(message.organization || "Not provided");
+      const safeOrganizationType = escapeHtml(message.organizationType || "Not provided");
       const safeReason = escapeHtml(message.reason);
       const safeMessage = escapeHtml(message.message);
       const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(message.email)}&subject=${encodeURIComponent("Exploring Science Night")}`;
@@ -793,13 +794,14 @@
             <div class="detail-field"><span>Email</span><a href="mailto:${encodeURIComponent(message.email)}">${safeEmail}</a></div>
             <div class="detail-field"><span>Phone</span><strong>${safePhone}</strong></div>
             <div class="detail-field"><span>Organization</span><strong>${safeOrganization}</strong></div>
+            <div class="detail-field"><span>Organization type</span><strong>${safeOrganizationType}</strong></div>
             <div class="detail-field"><span>Reason</span><strong>${safeReason}</strong></div>
             ${attachmentMarkup}
           </div>
           <p class="detail-message"></p>
           <div class="detail-actions">
             <a class="message-action is-primary" href="${emailHref}"><i class="fa fa-envelope-o" aria-hidden="true"></i>Reply in Gmail</a>
-            <button class="message-action mark-read-button" type="button"><i class="fa fa-${message.read ? "circle-o" : "check-circle-o"}" aria-hidden="true"></i>${message.read ? "Mark unread" : "Mark read"}</button>
+            <button class="message-action mark-read-button" type="button"><i class="fa fa-${message.read ? "circle-o" : "check-circle-o"}" aria-hidden="true"></i>${message.read ? "Mark Unread" : "Mark Read"}</button>
           </div>
         </div>`;
 
@@ -807,6 +809,10 @@
       card.querySelector(".message-summary").addEventListener("click", () => toggleMessage(card, message));
       card.querySelector(".mark-read-button").addEventListener("click", async event => {
         event.stopPropagation();
+        if (message.read) {
+          card.classList.remove("is-expanded");
+          card.querySelector(".message-summary").setAttribute("aria-expanded", "false");
+        }
         await setReadState(message, !message.read);
       });
       return card;

@@ -18,13 +18,25 @@ module.exports = async function handler(req, res) {
     const email = value(body, "Email:");
     const phone = value(body, "Phone Number:");
     const organization = value(body, "Organization:");
-    const organizationType = value(body, "Organization Type:");
-    const reason = value(body, "Reason For Contacting:");
+    const organizationTypeSelection = value(body, "Organization Type:");
+    const organizationTypeOther = value(body, "Specific Organization Type:");
+    const reasonSelection = value(body, "Reason For Contacting:");
+    const reasonOther = value(body, "Specific Reason for Contacting:");
+    const organizationType = organizationTypeSelection === "Other" ? organizationTypeOther : organizationTypeSelection;
+    const reason = reasonSelection === "Other. See Below" ? reasonOther : reasonSelection;
     const message = value(body, "Message:");
     const attachment = body.attachment && typeof body.attachment === "object" ? body.attachment : null;
 
     if (!name || !email || !organization || !reason || !message) {
       return res.status(400).json({ error: "Please complete all required fields." });
+    }
+
+    if (organizationTypeSelection === "Other" && !organizationTypeOther) {
+      return res.status(400).json({ error: "Please specify your organization type." });
+    }
+
+    if (reasonSelection === "Other. See Below" && !reasonOther) {
+      return res.status(400).json({ error: "Please specify your reason for contacting us." });
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

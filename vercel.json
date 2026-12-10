@@ -19,7 +19,7 @@
   "routes": [
     {
       "src": "/404",
-      "dest": "/html/404.html",
+      "dest": "/404.html",
       "status": 404,
       "headers": {
         "Cache-Control": "no-store",
