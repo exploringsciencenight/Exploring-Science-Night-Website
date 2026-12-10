@@ -11,7 +11,7 @@
 </head>
 <body class="index-body">
   <nav>
-    <a href="html/home.html" target="content-frame" onclick="setActiveLink(this)">
+    <a href="/home" data-page="home" onclick="navigateTo('home'); return false;">
       <img id="logo" src="assets/logo.png" alt="Exploring Science Night Logo">
     </a>
     <div class="hamburger" onclick="hamburgerMenu()">
@@ -20,11 +20,11 @@
       <div></div>
     </div>
     <ul id="nav-links">
-      <li><a href="html/home.html" target="content-frame" class="active" onclick="setActiveLink(this)"><i class="fa fa-fw fa-home"></i> Home</a></li>
-      <li><a href="html/activities.html" target="content-frame" onclick="setActiveLink(this)"><i class="fa fa-check-square-o"></i> Activities</a></li>
-      <li><a href="html/downloads.html" target="content-frame" onclick="setActiveLink(this)"><i class="fa fa-fw fa-download"></i> Downloads</a></li>
-      <li><a href="html/about.html" target="content-frame" onclick="setActiveLink(this)"><i class="fa fa-info-circle"></i> About Us</a></li>
-      <li><a href="html/contact.html" target="content-frame" onclick="setActiveLink(this)"><i class="fa fa-fw fa-envelope"></i> Contact</a></li>
+      <li><a href="/home" data-page="home" class="active" onclick="navigateTo('home'); return false;"><i class="fa fa-fw fa-home"></i> Home</a></li>
+      <li><a href="/activities" data-page="activities" onclick="navigateTo('activities'); return false;"><i class="fa fa-check-square-o"></i> Activities</a></li>
+      <li><a href="/downloads" data-page="downloads" onclick="navigateTo('downloads'); return false;"><i class="fa fa-fw fa-download"></i> Downloads</a></li>
+      <li><a href="/about" data-page="about" onclick="navigateTo('about'); return false;"><i class="fa fa-info-circle"></i> About Us</a></li>
+      <li><a href="/contact" data-page="contact" onclick="navigateTo('contact'); return false;"><i class="fa fa-fw fa-envelope"></i> Contact</a></li>
     </ul>
   </nav>
 
@@ -48,17 +48,20 @@
       navLinks.classList.toggle("show");
     }
 
-    function setActiveLink(element) {
-      const links = document.querySelectorAll("#nav-links a");
-      links.forEach(link => link.classList.remove("active"));
+    const publicPages = new Set(["home", "activities", "downloads", "about", "contact"]);
 
-      const targetHref = element.getAttribute("href");
-      const matchedLink = Array.from(links).find(link => link.getAttribute("href") === targetHref);
-      if (matchedLink) {
-        matchedLink.classList.add("active");
-      }
-
+    function setActiveLink(page) {
+      document.querySelectorAll("#nav-links a[data-page]").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === page);
+      });
       document.getElementById("nav-links").classList.remove("show");
+    }
+
+    function navigateTo(page, updateUrl = true) {
+      if (!publicPages.has(page)) page = "home";
+      iframe.src = `html/${page}.html`;
+      setActiveLink(page);
+      if (updateUrl) history.pushState({ page }, "", `/${page}`);
     }
 
     function checkIframeScrollbar() {
@@ -101,16 +104,15 @@
 
     window.addEventListener("resize", checkIframeScrollbar);
 
+    window.addEventListener("popstate", () => {
+      const page = new URLSearchParams(window.location.search).get("page") || window.location.pathname.split("/").filter(Boolean).pop() || "home";
+      navigateTo(page, false);
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
-      const hash = window.location.hash.replace("#", "");
-      if (hash) {
-        const targetNav = document.querySelector(`a[href="html/${hash}.html"]`);
-        if (targetNav) {
-          setActiveLink(targetNav);
-          iframe.src = `html/${hash}.html`;
-        }
-        history.replaceState(null, "", window.location.pathname);
-      }
+      const queryPage = new URLSearchParams(window.location.search).get("page");
+      const pathPage = window.location.pathname.split("/").filter(Boolean).pop();
+      navigateTo(queryPage || pathPage || "home", false);
     });
   </script>
 </body>

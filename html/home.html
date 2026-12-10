@@ -94,7 +94,7 @@
           <div class="qa-answer"><p>There are several ways to get involved: volunteer at an event, help bring the kit to a local elementary school, or help us grow the kit. If you would like to take part, head to our contact page and send us a message.</p></div>
         </details>
         <details>
-          <summary>Can I Make my Own Kit?</summary>
+          <summary>Can I Make My Own Kit?</summary>
           <div class="qa-answer"><p>Absolutely! Building a kit takes some upfront investment, but fundraising can help make it possible. We are still putting together a complete materials list, but in the meantime, the activity list and volunteer pamphlet offer a useful overview of what the kit contains. You are also welcome to reach out with any questions you have.</p></div>
         </details>
       </div>
@@ -108,18 +108,20 @@
   <script>
     function navigateToContact(event) {
       event.preventDefault();
-      const targetPath = "html/contact.html";
-      const parentNav = window.parent.document.querySelector(`a[href="${targetPath}"]`);
-      if (parentNav && window.parent.setActiveLink) window.parent.setActiveLink(parentNav);
-      window.location.href = "contact.html";
+      if (window.parent !== window && typeof window.parent.navigateTo === "function") {
+        window.parent.navigateTo("contact");
+      } else {
+        window.location.href = "/contact";
+      }
     }
 
     function navigateToActivities(event) {
       event.preventDefault();
-      const targetPath = "html/activities.html";
-      const parentNav = window.parent.document.querySelector(`a[href="${targetPath}"]`);
-      if (parentNav && window.parent.setActiveLink) window.parent.setActiveLink(parentNav);
-      window.location.href = "activities.html";
+      if (window.parent !== window && typeof window.parent.navigateTo === "function") {
+        window.parent.navigateTo("activities");
+      } else {
+        window.location.href = "/activities";
+      }
     }
   </script>
 </body>

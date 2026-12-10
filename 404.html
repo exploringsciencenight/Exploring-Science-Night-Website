@@ -133,17 +133,11 @@
 
   <script>
     function goToPage(pageKey) {
-      const targetPath = `html/${pageKey}.html`;
-
-      if (window.top !== window.self && window.parent.setActiveLink) {
-        const navTarget = window.parent.document.querySelector(`a[href="${targetPath}"]`);
-        if (navTarget) {
-          window.parent.setActiveLink(navTarget);
-        }
-        window.location.href = targetPath;
+      if (window.top !== window.self && typeof window.parent.navigateTo === "function") {
+        window.parent.navigateTo(pageKey);
       }
       else {
-        window.top.location.href = `/#${pageKey}`;
+        window.top.location.href = `/${pageKey}`;
       }
     }
 

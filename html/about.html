@@ -170,16 +170,11 @@
   <script>
     function navigateToContact(e) {
       e.preventDefault();
-      const targetPath = "html/contact.html";
-      
-      if (window.top !== window.self && window.parent.setActiveLink) {
-        const parentNav = window.parent.document.querySelector(`a[href="${targetPath}"]`);
-        if (parentNav) {
-          window.parent.setActiveLink(parentNav);
-        }
+      if (window.parent !== window && typeof window.parent.navigateTo === "function") {
+        window.parent.navigateTo("contact");
+      } else {
+        window.location.href = "/contact";
       }
-      
-      window.location.href = "contact.html";
     }
   </script>
 

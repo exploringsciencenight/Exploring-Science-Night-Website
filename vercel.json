@@ -1,13 +1,30 @@
 {
-    "routes": [
-      {
-        "src": "/404",
-        "dest": "/404.html",
-        "status": 404,
-        "headers": {
-          "Cache-Control": "no-store",
-          "X-Robots-Tag": "noindex, nofollow, noarchive"
-        }
+  "rewrites": [
+    { "source": "/home", "destination": "/index.html?page=home" },
+    { "source": "/about", "destination": "/index.html?page=about" },
+    { "source": "/activities", "destination": "/index.html?page=activities" },
+    { "source": "/contact", "destination": "/index.html?page=contact" },
+    { "source": "/downloads", "destination": "/index.html?page=downloads" },
+    { "source": "/login", "destination": "/html/login.html" },
+    { "source": "/inbox", "destination": "/html/inbox.html" },
+    { "source": "/login.html", "destination": "/html/login.html" },
+    { "source": "/inbox.html", "destination": "/html/inbox.html" },
+    { "source": "/about.html", "destination": "/index.html?page=about" },
+    { "source": "/activities.html", "destination": "/index.html?page=activities" },
+    { "source": "/contact.html", "destination": "/index.html?page=contact" },
+    { "source": "/downloads.html", "destination": "/index.html?page=downloads" },
+    { "source": "/home.html", "destination": "/index.html?page=home" }
+  ],
+  
+  "routes": [
+    {
+      "src": "/404",
+      "dest": "/html/404.html",
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
       }
-    ]
+    }
+  ]
 }

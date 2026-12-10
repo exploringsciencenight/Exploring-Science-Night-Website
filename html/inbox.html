@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploring Science Night - Admin Inbox</title>
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../index.css">
+  <style>
+    :root {
+      --inbox-sidebar: 248px;
+    }
+
+    body.inbox-body {
+      min-height: 100vh;
+      background: var(--page);
+    }
+
+    .inbox-shell {
+      display: grid;
+      grid-template-columns: var(--inbox-sidebar) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .inbox-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding: 28px 20px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+
+    .inbox-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 8px 0;
+    }
+
+    .inbox-brand img {
+      display: block;
+      width: 166px;
+      height: auto;
+    }
+
+    .inbox-brand p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .inbox-nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    /* The shared site nav styles target every <nav>; keep this one inside the sidebar. */
+    .inbox-sidebar .inbox-nav {
+      position: static;
+      z-index: auto;
+      flex-wrap: nowrap;
+      justify-content: stretch;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .inbox-nav button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .inbox-nav button:hover,
+    .inbox-nav button.is-active {
+      background: var(--accent-soft);
+      border-color: rgba(30, 58, 138, 0.08);
+      color: var(--accent);
+    }
+
+    .inbox-nav button span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inbox-nav i {
+      width: 16px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .inbox-nav .is-active i {
+      color: var(--accent);
+    }
+
+    .nav-count {
+      min-width: 22px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      background: var(--surface-raised);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .is-active .nav-count {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .inbox-sidebar-footer {
+      margin-top: auto;
+      padding: 16px 8px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .inbox-sidebar-footer strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .inbox-main {
+      min-width: 0;
+      padding: 40px clamp(24px, 5vw, 72px) 64px;
+    }
+
+    .inbox-content {
+      width: min(100%, 980px);
+      margin: 0 auto;
+    }
+
+    .inbox-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .inbox-eyebrow {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--signal);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .inbox-header h1 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .inbox-header p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .inbox-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.82rem;
+      transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .header-action:hover {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .inbox-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .stat-card span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-card.is-unread {
+      border-color: rgba(47, 125, 98, 0.25);
+      background: #f5faf7;
+    }
+
+    .stat-card.is-unread strong {
+      color: var(--signal);
+    }
+
+    .inbox-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrap i {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      color: var(--text-muted);
+      transform: translateY(-50%);
+    }
+
+    .search-wrap input,
+    .sort-select {
+      height: 42px;
+      box-sizing: border-box;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 0 14px 0 36px;
+    }
+
+    .sort-select {
+      min-width: 142px;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    .message-section {
+      margin-bottom: 36px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .section-heading span {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .message-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .message-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .message-card:hover,
+    .message-card.is-expanded {
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .message-card.is-unread {
+      border-left: 3px solid var(--signal);
+    }
+
+    .message-summary {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.75fr) minmax(0, 1.7fr) auto;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      padding: 17px 18px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+
+    .message-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .person-mark {
+      display: inline-flex;
+      flex: 0 0 32px;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .person-copy {
+      min-width: 0;
+    }
+
+    .person-copy strong,
+    .person-copy span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .person-copy strong {
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .person-copy span {
+      margin-top: 3px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .message-preview {
+      min-width: 0;
+    }
+
+    .message-preview strong,
+    .message-preview p {
+      display: block;
+      overflow: hidden;
+      margin: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .message-preview strong {
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .message-preview p {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .message-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .message-meta i {
+      color: var(--signal);
+      font-size: 0.7rem;
+    }
+
+    .message-detail {
+      display: none;
+      padding: 0 18px 18px 60px;
+    }
+
+    .message-card.is-expanded .message-detail {
+      display: block;
+    }
+
+    .detail-rule {
+      height: 1px;
+      margin-bottom: 16px;
+      background: var(--border);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+      margin-bottom: 16px;
+    }
+
+    .detail-field span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .detail-field a,
+    .detail-field strong {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-field a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .detail-message {
+      margin: 0 0 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-raised);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .message-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.78rem;
+      text-decoration: none;
+      transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .message-action:hover {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .message-action.is-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .message-action.is-primary:hover {
+      border-color: #294aa0;
+      background: #294aa0;
+      color: #fff;
+    }
+
+    .empty-state {
+      padding: 32px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .inbox-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 10;
+      padding: 11px 15px;
+      border: 1px solid #b9dfc7;
+      border-radius: 8px;
+      background: #eef8f2;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+      color: #24613d;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .inbox-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      :root { --inbox-sidebar: 210px; }
+      .message-summary { grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.4fr) auto; gap: 12px; }
+      .message-detail { padding-left: 18px; }
+    }
+
+    @media (max-width: 700px) {
+      .inbox-shell { display: block; }
+      .inbox-sidebar { gap: 20px; padding: 18px 20px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .inbox-brand { flex-direction: row; align-items: center; justify-content: space-between; padding: 0; }
+      .inbox-brand p { max-width: 170px; text-align: right; }
+      .inbox-nav { grid-template-columns: repeat(3, 1fr); }
+      .inbox-nav button { justify-content: center; padding: 9px 8px; }
+      .inbox-nav button span:first-child { gap: 6px; }
+      .inbox-nav .nav-count { display: none; }
+      .inbox-sidebar-footer { display: none; }
+      .inbox-main { padding: 28px 18px 44px; }
+      .inbox-header { display: block; margin-bottom: 24px; }
+      .inbox-header-actions { margin-top: 16px; }
+      .inbox-stats { gap: 8px; }
+      .stat-card { padding: 13px 12px; }
+      .stat-card strong { font-size: 1.35rem; }
+      .inbox-toolbar { display: grid; grid-template-columns: 1fr auto; }
+      .search-wrap { grid-column: 1 / -1; }
+      .message-summary { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+      .message-preview { grid-column: 1 / -1; grid-row: 2; padding-left: 42px; }
+      .message-meta { grid-column: 2; grid-row: 1; }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 430px) {
+      .inbox-brand img { width: 142px; }
+      .inbox-brand p { font-size: 0.7rem; }
+      .inbox-nav button span:first-child { font-size: 0.78rem; }
+      .inbox-nav button i { display: none; }
+      .inbox-header h1 { font-size: 1.85rem; }
+      .inbox-stats { grid-template-columns: 1fr 1fr; }
+      .stat-card:last-child { grid-column: 1 / -1; }
+      .inbox-toast { right: 16px; bottom: 16px; left: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body class="inbox-body">
+  <div class="inbox-shell">
+    <aside class="inbox-sidebar" aria-label="Message center navigation">
+      <div class="inbox-brand">
+        <img src="../assets/logo.png" alt="Exploring Science Night">
+        <p>Admin Inbox</p>
+      </div>
+
+      <nav class="inbox-nav" aria-label="Message filters">
+        <button type="button" class="is-active" data-view="all">
+          <span><i class="fa fa-inbox" aria-hidden="true"></i>All Messages</span>
+          <span class="nav-count" data-count="all">0</span>
+        </button>
+        <button type="button" data-view="unread">
+          <span><i class="fa fa-circle-o" aria-hidden="true"></i>Unread</span>
+          <span class="nav-count" data-count="unread">0</span>
+        </button>
+        <button type="button" data-view="read">
+          <span><i class="fa fa-check-circle-o" aria-hidden="true"></i>Read</span>
+          <span class="nav-count" data-count="read">0</span>
+        </button>
+      </nav>
+
+      <div class="inbox-sidebar-footer">
+        <strong>Replies happen in Gmail</strong>
+        Open a message, use its email link, and keep the conversation outside this inbox.
+      </div>
+    </aside>
+
+    <main class="inbox-main">
+      <div class="inbox-content">
+        <header class="inbox-header">
+          <div>
+            <span class="inbox-eyebrow">Exploring Science Night</span>
+            <h1>Admin Inbox</h1>
+            <p>Keep track of questions, kit requests, and new event ideas.</p>
+          </div>
+          <div class="inbox-header-actions">
+            <button class="header-action" type="button" id="refreshButton"><i class="fa fa-refresh" aria-hidden="true"></i> Refresh</button>
+            <button class="header-action" type="button" id="signOutButton"><i class="fa fa-sign-out" aria-hidden="true"></i> Sign out</button>
+          </div>
+        </header>
+
+        <section class="inbox-stats" aria-label="Message totals">
+          <div class="stat-card is-unread"><span>Unread</span><strong id="unreadTotal">0</strong></div>
+          <div class="stat-card"><span>Read</span><strong id="readTotal">0</strong></div>
+          <div class="stat-card"><span>Total Messages</span><strong id="allTotal">0</strong></div>
+        </section>
+
+        <div class="inbox-toolbar">
+          <label class="search-wrap" for="messageSearch">
+            <i class="fa fa-search" aria-hidden="true"></i>
+            <input id="messageSearch" type="search" placeholder="Search messages" autocomplete="off">
+          </label>
+          <label class="sr-only" for="sortMessages">Sort messages</label>
+          <select id="sortMessages" class="sort-select" aria-label="Sort messages">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+
+        <section class="message-section" id="unreadSection" aria-labelledby="unreadHeading">
+          <div class="section-heading">
+            <h2 id="unreadHeading">Unread</h2>
+            <span id="unreadSectionCount">0 messages</span>
+          </div>
+          <div class="message-list" id="unreadList"></div>
+        </section>
+
+        <section class="message-section" id="readSection" aria-labelledby="readHeading">
+          <div class="section-heading">
+            <h2 id="readHeading">Read</h2>
+            <span id="readSectionCount">0 messages</span>
+          </div>
+          <div class="message-list" id="readList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="inbox-toast" id="inboxToast" role="status" aria-live="polite"></div>
+
+  <script>
+    let messages = [];
+    let activeView = "all";
+    let searchTerm = "";
+    let sortOrder = "newest";
+    let toastTimer;
+
+    const elements = {
+      unreadList: document.getElementById("unreadList"),
+      readList: document.getElementById("readList"),
+      unreadSection: document.getElementById("unreadSection"),
+      readSection: document.getElementById("readSection"),
+      unreadTotal: document.getElementById("unreadTotal"),
+      readTotal: document.getElementById("readTotal"),
+      allTotal: document.getElementById("allTotal"),
+      unreadSectionCount: document.getElementById("unreadSectionCount"),
+      readSectionCount: document.getElementById("readSectionCount"),
+      toast: document.getElementById("inboxToast")
+    };
+
+    function formatDate(dateString) {
+      return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date(dateString));
+    }
+
+    function formatTime(dateString) {
+      return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(dateString));
+    }
+
+    function initials(name) {
+      return name.split(" ").map(part => part[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    function formatFileSize(bytes) {
+      const size = Number(bytes);
+      if (!Number.isFinite(size) || size < 1) return "File";
+      if (size < 1024) return `${size} B`;
+      if (size < 1024 * 1024) return `${Math.round(size / 1024)} KB`;
+      return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[character]));
+    }
+
+    function filteredMessages() {
+      const query = searchTerm.trim().toLowerCase();
+      return messages
+        .filter(message => activeView === "all" || (activeView === "unread" ? !message.read : message.read))
+        .filter(message => !query || [message.name, message.email, message.organization, message.reason, message.message].join(" ").toLowerCase().includes(query))
+        .sort((a, b) => {
+          const difference = new Date(a.submittedAt) - new Date(b.submittedAt);
+          return sortOrder === "newest" ? -difference : difference;
+        });
+    }
+
+    function messageCard(message) {
+      const card = document.createElement("article");
+      const safeName = escapeHtml(message.name);
+      const safeEmail = escapeHtml(message.email);
+      const safePhone = escapeHtml(message.phone || "Not provided");
+      const safeOrganization = escapeHtml(message.organization || "Not provided");
+      const safeReason = escapeHtml(message.reason);
+      const safeMessage = escapeHtml(message.message);
+      const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(message.email)}&subject=${encodeURIComponent("Exploring Science Night")}`;
+      const attachmentMarkup = message.attachment ? `
+        <div class="detail-field">
+          <span>Attachment</span>
+          <a href="/api/message/${encodeURIComponent(message.id)}/attachment" download>${escapeHtml(message.attachment.name)} · ${formatFileSize(message.attachment.size)}</a>
+        </div>` : "";
+      card.className = `message-card${message.read ? "" : " is-unread"}`;
+      card.dataset.messageId = message.id;
+      card.innerHTML = `
+        <button class="message-summary" type="button" aria-expanded="false">
+          <span class="message-person">
+            <span class="person-mark" aria-hidden="true">${escapeHtml(initials(message.name))}</span>
+            <span class="person-copy"><strong>${safeName}</strong><span>${formatDate(message.submittedAt)}</span></span>
+          </span>
+          <span class="message-preview"><strong>${safeReason}</strong><p>${safeMessage}</p></span>
+          <span class="message-meta"><span>${formatTime(message.submittedAt)}</span>${message.read ? "" : '<i class="fa fa-circle" title="Unread" aria-label="Unread"></i>'}</span>
+        </button>
+        <div class="message-detail">
+          <div class="detail-rule"></div>
+          <div class="detail-grid">
+            <div class="detail-field"><span>Email</span><a href="mailto:${encodeURIComponent(message.email)}">${safeEmail}</a></div>
+            <div class="detail-field"><span>Phone</span><strong>${safePhone}</strong></div>
+            <div class="detail-field"><span>Organization</span><strong>${safeOrganization}</strong></div>
+            <div class="detail-field"><span>Reason</span><strong>${safeReason}</strong></div>
+            ${attachmentMarkup}
+          </div>
+          <p class="detail-message"></p>
+          <div class="detail-actions">
+            <a class="message-action is-primary" href="${emailHref}"><i class="fa fa-envelope-o" aria-hidden="true"></i>Reply in Gmail</a>
+            <button class="message-action mark-read-button" type="button"><i class="fa fa-${message.read ? "circle-o" : "check-circle-o"}" aria-hidden="true"></i>${message.read ? "Mark unread" : "Mark read"}</button>
+          </div>
+        </div>`;
+
+      card.querySelector(".detail-message").textContent = message.message;
+      card.querySelector(".message-summary").addEventListener("click", () => toggleMessage(card, message));
+      card.querySelector(".mark-read-button").addEventListener("click", async event => {
+        event.stopPropagation();
+        await setReadState(message, !message.read);
+      });
+      return card;
+    }
+
+    async function setReadState(message, read) {
+      const previousState = message.read;
+      message.read = read;
+      render();
+      try {
+        const response = await fetch(`/api/message/${encodeURIComponent(message.id)}`, {
+          method: "PATCH",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ read })
+        });
+        if (!response.ok) throw new Error("Read status could not be saved.");
+        showToast(read ? "Message marked as read" : "Message marked as unread");
+      } catch (error) {
+        message.read = previousState;
+        render();
+        showToast(error.message);
+      }
+    }
+
+    async function toggleMessage(card, message) {
+      const wasExpanded = card.classList.contains("is-expanded");
+      document.querySelectorAll(".message-card.is-expanded").forEach(openCard => {
+        openCard.classList.remove("is-expanded");
+        openCard.querySelector(".message-summary").setAttribute("aria-expanded", "false");
+      });
+      if (!wasExpanded) {
+        card.classList.add("is-expanded");
+        card.querySelector(".message-summary").setAttribute("aria-expanded", "true");
+        if (!message.read) {
+          await setReadState(message, true);
+          render();
+          const updatedCard = document.querySelector(`[data-message-id="${message.id}"]`);
+          if (updatedCard) {
+            updatedCard.classList.add("is-expanded");
+            updatedCard.querySelector(".message-summary").setAttribute("aria-expanded", "true");
+          }
+        }
+      }
+    }
+
+    function setEmptyState(list, text) {
+      list.innerHTML = "";
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = text;
+      list.appendChild(empty);
+    }
+
+    function renderList(list, listMessages, emptyText) {
+      list.innerHTML = "";
+      if (!listMessages.length) {
+        setEmptyState(list, emptyText);
+        return;
+      }
+      listMessages.forEach(message => list.appendChild(messageCard(message)));
+    }
+
+    function render() {
+      const visible = filteredMessages();
+      const unread = visible.filter(message => !message.read);
+      const read = visible.filter(message => message.read);
+      const unreadTotal = messages.filter(message => !message.read).length;
+      const readTotal = messages.filter(message => message.read).length;
+
+      elements.unreadTotal.textContent = unreadTotal;
+      elements.readTotal.textContent = readTotal;
+      elements.allTotal.textContent = messages.length;
+      document.querySelector('[data-count="all"]').textContent = messages.length;
+      document.querySelector('[data-count="unread"]').textContent = unreadTotal;
+      document.querySelector('[data-count="read"]').textContent = readTotal;
+      elements.unreadSectionCount.textContent = `${unread.length} ${unread.length === 1 ? "message" : "messages"}`;
+      elements.readSectionCount.textContent = `${read.length} ${read.length === 1 ? "message" : "messages"}`;
+
+      const showUnread = activeView !== "read";
+      const showRead = activeView !== "unread";
+      elements.unreadSection.hidden = !showUnread;
+      elements.readSection.hidden = !showRead;
+      renderList(elements.unreadList, unread, searchTerm ? "No unread messages match your search" : "You are all caught up");
+      renderList(elements.readList, read, searchTerm ? "No read messages match your search" : "No messages have been marked read yet");
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      elements.toast.textContent = message;
+      elements.toast.classList.add("is-visible");
+      toastTimer = setTimeout(() => elements.toast.classList.remove("is-visible"), 2400);
+    }
+
+    document.querySelectorAll(".inbox-nav button").forEach(button => {
+      button.addEventListener("click", () => {
+        activeView = button.dataset.view;
+        document.querySelectorAll(".inbox-nav button").forEach(item => item.classList.toggle("is-active", item === button));
+        render();
+      });
+    });
+
+    document.getElementById("messageSearch").addEventListener("input", event => {
+      searchTerm = event.target.value;
+      render();
+    });
+
+    document.getElementById("sortMessages").addEventListener("change", event => {
+      sortOrder = event.target.value;
+      render();
+    });
+
+    async function loadMessages(showRefreshToast = false) {
+      try {
+        const response = await fetch("/api/messages", { credentials: "include", headers: { Accept: "application/json" } });
+        if (response.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Messages could not be loaded.");
+        messages = Array.isArray(data.messages) ? data.messages : [];
+        render();
+        if (showRefreshToast) showToast("Message list refreshed");
+      } catch (error) {
+        messages = [];
+        render();
+        showToast(error.message);
+      }
+    }
+
+    document.getElementById("refreshButton").addEventListener("click", () => {
+      loadMessages(true);
+    });
+
+    document.getElementById("signOutButton").addEventListener("click", async () => {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+      window.location.href = "/login";
+    });
+
+    loadMessages();
+  </script>
+</body>
+</html>
